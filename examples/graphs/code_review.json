@@ -1,0 +1,47 @@
+{
+  "name": "code_review_v1",
+  "nodes": {
+    "extract": {
+      "type": "node",
+      "handler": "extract_functions"
+    },
+    "complexity": {
+      "type": "node",
+      "handler": "check_complexity"
+    },
+    "issues": {
+      "type": "node",
+      "handler": "detect_issues"
+    },
+    "suggest": {
+      "type": "node",
+      "handler": "suggest_improvements"
+    },
+    "score": {
+      "type": "node",
+      "handler": "calculate_quality"
+    }
+  },
+  "edges": {
+    "extract": "complexity",
+    "complexity": "issues",
+    "issues": "suggest",
+    "suggest": "score",
+    "score": {
+      "type": "conditional",
+      "cases": [
+        {
+          "cond": "state.get('quality_score', 0) < state.get('threshold', 80)",
+          "next": "extract"
+        },
+        {
+          "cond": "state.get('quality_score', 0) >= state.get('threshold', 80)",
+          "next": "end"
+        }
+      ]
+    }
+  },
+  "start_node": "extract",
+  "max_iterations": 5
+}
+

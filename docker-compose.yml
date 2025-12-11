@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GRAPH_STORE=memory
+      - LOG_LEVEL=INFO
+      - DEBUG=false
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # Optional: SQLite doesn't need a separate container
+  # Uncomment if you want to use SQLite with persistent volume
+  # app-sqlite:
+  #   build: .
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     - GRAPH_STORE=sqlite
+  #     - SQLITE_URL=./data/workflow.db
+  #   volumes:
+  #     - ./data:/app/data
+  #   restart: unless-stopped
+
